@@ -1,0 +1,1508 @@
+/* ==========================================================================
+   Barbershop 67 (Смоленск) — Design System & Layout
+   Strictly derived from bar.md (sanalabs.com) and design-system.md
+   ========================================================================== */
+
+:root {
+  --bg-hero: #000000;
+  --bg-canvas: #f5f5f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaeae8;
+  --border-hairline: #e2e2df;
+
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --text-muted: #8a8a8a;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: rgba(255, 255, 255, 0.72);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-height: 68px;
+  --container-max: 1280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+h1, h2, h3, p, figure, ul {
+  margin: 0;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Containers & Core Typography (Strict 3-size scale: 36px / 16px / 14px)
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.meta {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.hero-title,
+.section-title,
+.modal-title {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Buttons & Pill CTAs
+   ========================================================================== */
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.pill-btn--primary {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 12px 24px;
+}
+
+.pill-btn--primary:hover {
+  background-color: #1f1f1f;
+  transform: translateY(-1px);
+}
+
+.pill-btn--on-dark {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 12px 26px;
+}
+
+.pill-btn--on-dark:hover {
+  background-color: #e5e5e4;
+  transform: translateY(-1px);
+}
+
+.pill-btn--secondary {
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid var(--border-hairline);
+  padding: 11px 24px;
+}
+
+.pill-btn--secondary:hover {
+  border-color: #000000;
+  background-color: var(--bg-canvas);
+}
+
+.pill-btn--full {
+  width: 100%;
+  padding: 14px 24px;
+}
+
+.text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.text-action:hover {
+  opacity: 0.65;
+}
+
+.text-action--phone {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.text-action--phone:hover {
+  color: var(--text-primary);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   PIECE 1: Sticky Header
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--header-height);
+  color: var(--text-on-dark);
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out);
+}
+
+.site-header.is-scrolled,
+.site-header.is-menu-open {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+.header-inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  justify-self: center;
+}
+
+.nav-link {
+  font-size: 16px;
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.86;
+  transition: opacity 0.25s ease;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: end;
+}
+
+.header-cta {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 10px 20px;
+}
+
+.header-cta:hover {
+  background-color: #e5e5e4;
+  transform: translateY(-1px);
+}
+
+.site-header.is-scrolled .header-cta,
+.site-header.is-menu-open .header-cta {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.site-header.is-scrolled .header-cta:hover,
+.site-header.is-menu-open .header-cta:hover {
+  background-color: #1f1f1f;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  color: inherit;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background-color: currentColor;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.site-header.is-menu-open .mobile-menu-btn span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.site-header.is-menu-open .mobile-menu-btn span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  display: none;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 16px 20px 28px;
+}
+
+.site-header.is-menu-open .mobile-drawer {
+  display: block;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-nav-link {
+  padding: 12px 0;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--bg-subtle);
+}
+
+.mobile-nav-footer {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-phone {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   PIECE 1: Full-Bleed Dark Editorial Hero + Monochrome Trust Strip
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: max(100vh, 760px);
+  background-color: var(--bg-hero);
+  color: var(--text-on-dark);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  opacity: 0.92;
+  filter: brightness(1.32) contrast(1.06);
+  transform: scale(1.06);
+  transition: transform 1.8s var(--ease-out);
+}
+
+.is-hero-loaded .hero-img {
+  transform: scale(1);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.28) 52%, rgba(0, 0, 0, 0.08) 100%),
+    radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 72%);
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: calc(var(--header-height) + 40px);
+  padding-bottom: 36px;
+}
+
+.hero-spacer {
+  min-height: 24px;
+}
+
+.hero-content {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 32px 0 48px;
+}
+
+.hero-title {
+  color: var(--text-on-dark);
+  margin-bottom: 28px;
+}
+
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trust-strip {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding-top: 24px;
+}
+
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-on-dark-muted);
+}
+
+.trust-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Sections & Centered Vertical Cadence
+   ========================================================================== */
+
+.section {
+  padding: 112px 0;
+  background-color: var(--bg-canvas);
+  scroll-margin-top: 84px;
+}
+
+.section--benefits {
+  padding: 96px 0 80px;
+}
+
+.section--tight-top {
+  padding-top: 32px;
+}
+
+.section--cta-closer {
+  padding-top: 88px;
+  padding-bottom: 40px;
+}
+
+.closer-showcase {
+  margin: 56px auto 0;
+  max-width: 1200px;
+}
+
+.media-frame.media-frame--closer {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+}
+
+.media-frame.media-frame--closer img {
+  object-position: center 34%;
+}
+
+.cta-caption {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.cta-caption a {
+  transition: color 0.2s ease;
+}
+
+.cta-caption a:hover {
+  color: var(--text-primary);
+}
+
+.section-intro {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-intro .eyebrow {
+  margin-bottom: 14px;
+}
+
+.section-title {
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.section-cta {
+  margin-top: 28px;
+}
+
+.section-cta--row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   PIECE 2: Borderless 3-Item Feature Rhythm (2-over-1)
+   ========================================================================== */
+
+.features-grid {
+  max-width: 820px;
+  margin: 56px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 72px;
+}
+
+.feature-item {
+  text-align: center;
+}
+
+.feature-item--centered {
+  grid-column: 1 / -1;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.feature-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.feature-icon {
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.feature-copy {
+  max-width: 300px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   PIECE 2: Oversized Rounded Visual Showcase & Masters Strip
+   ========================================================================== */
+
+.showcase-hero {
+  margin-top: 56px;
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.showcase-grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.media-figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.media-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+  aspect-ratio: 3 / 4;
+}
+
+.media-frame--hero {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.media-frame--hero img {
+  object-position: center 25%;
+}
+
+@media (hover: hover) {
+  .media-figure:hover .media-frame img {
+    transform: scale(1.03);
+  }
+}
+
+.media-caption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* Masters Strip */
+.masters-block {
+  max-width: 1040px;
+  margin: 112px auto 0;
+}
+
+.masters-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.masters-header .eyebrow {
+  margin-bottom: 12px;
+}
+
+.masters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.master-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.master-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+  aspect-ratio: 4 / 3;
+  margin-bottom: 18px;
+}
+
+.master-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .master-item:hover .master-photo img {
+    transform: scale(1.03);
+  }
+}
+
+.master-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.master-meta {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   PIECE 3: Quiet Text Tabs & Architectural Hairline Price List
+   ========================================================================== */
+
+.filter-bar {
+  margin: 48px auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.filter-tab {
+  padding: 6px 2px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  border-bottom: 1.5px solid transparent;
+  background-color: transparent;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+}
+
+.filter-tab.is-active {
+  color: var(--text-primary);
+  font-weight: 500;
+  border-bottom-color: var(--text-primary);
+}
+
+.price-list {
+  max-width: 820px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 12px;
+  border-bottom: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.price-row:hover {
+  background-color: var(--bg-subtle);
+}
+
+.price-row.is-hidden {
+  display: none;
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.price-name {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.price-duration {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.price-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.price-value {
+  font-size: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.price-action {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.price-row:hover .price-action {
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   PIECE 3: Architectural 3-Column Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--bg-canvas);
+  padding: 64px 0 48px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 184px);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.brand--dark {
+  color: var(--text-primary);
+}
+
+.footer-booking-link {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(102, 102, 102, 0.45);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.footer-booking-link:hover {
+  color: var(--text-primary);
+  text-decoration-color: var(--text-primary);
+}
+
+.footer-heading {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.footer-mark-link {
+  display: inline-flex;
+  color: var(--text-primary);
+  transition: opacity 0.2s ease;
+}
+
+.footer-mark-link:hover {
+  opacity: 0.7;
+}
+
+.footer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-link,
+.footer-item {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.footer-link {
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+}
+
+.footer-bottom {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 184px);
+  gap: 32px;
+  align-items: center;
+}
+
+.footer-legal {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.footer-socials {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-legal-link {
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.footer-legal-link:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Interactive Booking Modal
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out), visibility 0.4s var(--ease-out);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-radius: 16px;
+  padding: 32px;
+  transform: translateY(16px);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.modal-backdrop.is-open .modal-dialog {
+  transform: translateY(0);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.modal-header .eyebrow {
+  margin-bottom: 6px;
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.field-select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  font-size: 15px;
+  color: var(--text-primary);
+  appearance: auto;
+}
+
+.master-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.master-pill {
+  border-radius: 9999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.master-pill:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.master-pill.is-active {
+  background-color: #000000;
+  border-color: #000000;
+  color: #ffffff;
+}
+
+.booking-summary {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booking-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.booking-summary-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Luxury Editorial Typography & Scroll Motion (safe default visible)
+   ========================================================================== */
+
+/* Split-word masked curtain reveal for display headings */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0 0.16em;
+  margin: -0.08em 0 -0.16em;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+  transition:
+    transform 0.9s var(--ease-out),
+    opacity 0.75s var(--ease-out);
+  transition-delay: var(--word-delay, 0ms);
+}
+
+/* Hero initial hidden states (activated only when JS is ready) */
+.js-motion-ready .hero-title .word-inner {
+  transform: translateY(112%);
+  opacity: 0;
+}
+
+.js-motion-ready .hero-cta-group {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.75s var(--ease-out) 0.42s,
+    transform 0.85s var(--ease-out) 0.42s;
+}
+
+.js-motion-ready .trust-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.65s var(--ease-out),
+    transform 0.75s var(--ease-out);
+  transition-delay: var(--stagger-delay, 0.56s);
+}
+
+.js-motion-ready.is-hero-loaded .hero-title .word-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.js-motion-ready.is-hero-loaded .hero-cta-group,
+.js-motion-ready.is-hero-loaded .trust-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section intro choreographed text reveal */
+.js-motion-ready .section-intro.is-pending .eyebrow,
+.js-motion-ready .masters-block.is-pending .masters-header .eyebrow {
+  opacity: 0;
+  transform: translateY(12px);
+  letter-spacing: 0.08em;
+}
+
+.js-motion-ready .section-intro .eyebrow,
+.js-motion-ready .masters-block .masters-header .eyebrow {
+  transition:
+    opacity 0.65s var(--ease-out),
+    transform 0.75s var(--ease-out),
+    letter-spacing 0.85s var(--ease-out);
+}
+
+.js-motion-ready .section-intro.is-pending .section-title .word-inner,
+.js-motion-ready .masters-block.is-pending .section-title .word-inner {
+  transform: translateY(112%);
+  opacity: 0;
+}
+
+.js-motion-ready .section-intro.is-pending .section-subtitle {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(4px);
+}
+
+.js-motion-ready .section-intro .section-subtitle {
+  transition:
+    opacity 0.8s var(--ease-out) 0.24s,
+    transform 0.85s var(--ease-out) 0.24s,
+    filter 0.8s var(--ease-out) 0.24s;
+}
+
+.js-motion-ready .section-intro.is-pending .section-cta {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js-motion-ready .section-intro .section-cta {
+  transition:
+    opacity 0.75s var(--ease-out) 0.36s,
+    transform 0.8s var(--ease-out) 0.36s;
+}
+
+.js-motion-ready .section-intro.is-visible .eyebrow,
+.js-motion-ready .masters-block.is-visible .masters-header .eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+  letter-spacing: 0em;
+}
+
+.js-motion-ready .section-intro.is-visible .section-title .word-inner,
+.js-motion-ready .masters-block.is-visible .section-title .word-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.js-motion-ready .section-intro.is-visible .section-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.js-motion-ready .section-intro.is-visible .section-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered child items (features, gallery figures, masters, price rows) */
+.js-motion-ready .features-grid.is-pending .feature-item,
+.js-motion-ready .showcase-grid.is-pending .media-figure,
+.js-motion-ready .masters-block.is-pending .master-item,
+.js-motion-ready .price-list.is-pending .price-row {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.js-motion-ready .features-grid .feature-item,
+.js-motion-ready .showcase-grid .media-figure,
+.js-motion-ready .masters-block .master-item {
+  transition:
+    opacity 0.75s var(--ease-out),
+    transform 0.85s var(--ease-out);
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+.js-motion-ready .price-list .price-row {
+  transition:
+    background-color 0.25s ease,
+    opacity 0.6s var(--ease-out),
+    transform 0.7s var(--ease-out);
+  transition-delay: 0ms, var(--stagger-delay, 0ms), var(--stagger-delay, 0ms);
+}
+
+.js-motion-ready .features-grid.is-visible .feature-item,
+.js-motion-ready .showcase-grid.is-visible .media-figure,
+.js-motion-ready .masters-block.is-visible .master-item,
+.js-motion-ready .price-list.is-visible .price-row {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle editorial frame settle for standalone showcase blocks & filter bar */
+.showcase-hero.reveal,
+.closer-showcase.reveal,
+.filter-bar.reveal {
+  transition:
+    opacity 0.85s var(--ease-out),
+    transform 0.9s var(--ease-out);
+}
+
+.js-motion-ready .showcase-hero.reveal.is-pending,
+.js-motion-ready .closer-showcase.reveal.is-pending,
+.js-motion-ready .filter-bar.reveal.is-pending {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.js-motion-ready .showcase-hero.reveal.is-visible,
+.js-motion-ready .closer-showcase.reveal.is-visible,
+.js-motion-ready .filter-bar.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tab switch micro-animation for price rows */
+@keyframes rowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.price-row.is-tab-entering {
+  animation: rowFadeIn 0.45s var(--ease-out) both;
+  animation-delay: var(--tab-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Desktop 1440px -> Tablet -> Mobile 390px)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .container {
+    padding: 0 28px;
+  }
+
+  .header-inner {
+    grid-template-columns: auto 1fr;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .masters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .footer-socials {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .hero-title,
+  .section-title,
+  .modal-title {
+    font-size: 28px;
+  }
+
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero-layout {
+    padding-top: calc(var(--header-height) + 24px);
+    padding-bottom: 24px;
+  }
+
+  .hero-content {
+    padding: 20px 0 32px;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-cta-group .pill-btn {
+    width: 100%;
+  }
+
+  .trust-strip {
+    justify-content: flex-start;
+    gap: 10px 20px;
+    padding-top: 20px;
+  }
+
+  .header-cta {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+
+  .section {
+    padding: 72px 0;
+  }
+
+  .section--benefits {
+    padding: 64px 0 48px;
+  }
+
+  .section--tight-top {
+    padding-top: 24px;
+  }
+
+  .section--cta-closer {
+    padding: 72px 0;
+  }
+
+  .features-grid {
+    margin-top: 48px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .feature-item--centered {
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  .showcase-hero {
+    margin-top: 40px;
+  }
+
+  .media-frame--hero {
+    aspect-ratio: 4 / 3;
+  }
+
+  .showcase-grid {
+    margin-top: 20px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .masters-block {
+    margin-top: 72px;
+  }
+
+  .masters-header {
+    margin-bottom: 36px;
+  }
+
+  .masters-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .filter-bar {
+    margin: 36px auto 24px;
+    justify-content: flex-start;
+    gap: 10px 20px;
+  }
+
+  .site-footer {
+    padding: 80px 0 48px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .footer-brand-col {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .price-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px 8px;
+  }
+
+  .price-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .footer-bottom {
+    margin-top: 48px;
+  }
+
+  .modal-dialog {
+    padding: 24px 20px;
+  }
+}

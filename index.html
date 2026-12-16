@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbershop 67 — Мужская парикмахерская в Смоленске</title>
+  <meta name="description" content="Barbershop 67 в Смоленске на ул. Урицкого, 4. Мужские стрижки, фейд, оформление бороды от старших мастеров с рейтингом 5.0 и более 1 100 отзывов. Онлайн-запись 24/7.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- PIECE 1: Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Barbershop 67 — На главную">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="34" height="34" rx="9" stroke="currentColor" stroke-width="2.4"/>
+          <text x="19" y="24.5" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.04em">67</text>
+        </svg>
+        <span class="brand-name">Barbershop 67</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#benefits" class="nav-link">Преимущества</a>
+        <a href="#works" class="nav-link">Работы</a>
+        <a href="#pricing" class="nav-link">Прайс</a>
+        <a href="#contacts" class="nav-link">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="pill-btn header-cta" data-open-booking>Записаться</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#benefits" class="mobile-nav-link">Преимущества</a>
+        <a href="#works" class="mobile-nav-link">Работы</a>
+        <a href="#pricing" class="mobile-nav-link">Прайс</a>
+        <a href="#contacts" class="mobile-nav-link">Контакты</a>
+        <div class="mobile-nav-footer">
+          <p class="meta">г. Смоленск, ул. Урицкого, д. 4 · 10:00–20:00</p>
+          <a href="tel:+79043669111" class="mobile-phone">+7 (904) 366-91-11</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- PIECE 1: Full-Bleed Dark Editorial Hero + Trust Strip -->
+    <section class="hero" aria-label="Главный экран">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-barber.jpg" alt="" class="hero-img" fetchpriority="high">
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-layout">
+        <div class="hero-spacer" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <h1 class="hero-title">Мужские стрижки и оформление бороды в Смоленске</h1>
+          <div class="hero-cta-group">
+            <button type="button" class="pill-btn pill-btn--on-dark" data-open-booking>Записаться</button>
+          </div>
+        </div>
+
+        <div class="trust-strip" aria-label="Ключевые факты о барбершопе">
+          <div class="trust-item">
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span>5.0 на Яндекс Картах</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span>1 100+ отзывов</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span>ул. Урицкого, 4</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-dot" aria-hidden="true"></span>
+            <span>Ежедневно 10:00–20:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIECE 2: Borderless Benefits + Oversized 16:9 Showcase -->
+    <section class="section section--benefits" id="benefits">
+      <div class="container">
+        <div class="section-intro reveal">
+          <p class="eyebrow">Подход</p>
+          <h2 class="section-title">Стрижка, которая держит форму</h2>
+          <p class="section-subtitle">Учитываем форму головы и направление роста волос, чтобы причёска аккуратно отрастала и легко укладывалась.</p>
+          <div class="section-cta">
+            <button type="button" class="pill-btn pill-btn--primary" data-open-booking>Записаться</button>
+          </div>
+        </div>
+
+        <div class="features-grid reveal">
+          <article class="feature-item">
+            <h3 class="feature-title">
+              <svg class="feature-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.2L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              </svg>
+              <span>Старшие мастера</span>
+            </h3>
+            <p class="feature-copy">Ольга, Роман и Анастасия. Более 1 100 отзывов от клиентов на YCLIENTS.</p>
+          </article>
+
+          <article class="feature-item">
+            <h3 class="feature-title">
+              <svg class="feature-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="6.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="1.75"/>
+                <circle cx="17.5" cy="17.5" r="2.5" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M8.5 15.5L19 5M15.5 15.5L5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+              <span>Стрижки и борода</span>
+            </h3>
+            <p class="feature-copy">Фейд, классические и удлинённые стрижки, оформление бороды бритвой.</p>
+          </article>
+
+          <article class="feature-item feature-item--centered">
+            <h3 class="feature-title">
+              <svg class="feature-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.75"/>
+                <path d="M8 2.5V6M16 2.5V6M3.5 9.5H20.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+              <span>Онлайн-запись 24/7</span>
+            </h3>
+            <p class="feature-copy">Выберите мастера, услугу и свободное время без звонка.</p>
+          </article>
+        </div>
+
+        <!-- Oversized 16:9 Editorial Visual Hero -->
+        <div class="showcase-hero reveal">
+          <figure class="media-figure">
+            <div class="media-frame media-frame--hero">
+              <img src="assets/cut-7.jpg" alt="Работа старшего мастера Barbershop 67: фейд и оформление бороды" loading="lazy">
+            </div>
+            <figcaption class="media-caption">Фейд и оформление бороды · Barbershop 67, Смоленск</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIECE 2: Best Haircuts & Masters Visual Showcase -->
+    <section class="section section--tight-top" id="works">
+      <div class="container">
+        <div class="section-intro reveal">
+          <p class="eyebrow">Работы</p>
+          <h2 class="section-title">Работы мастеров Barbershop 67</h2>
+          <p class="section-subtitle">Фотографии стрижек из нашего зала: фейд, кроп, классика и оформление бороды.</p>
+          <div class="section-cta">
+            <button type="button" class="pill-btn pill-btn--primary" data-open-booking>Записаться</button>
+          </div>
+        </div>
+
+        <!-- Editorial 3-Column Gallery -->
+        <div class="showcase-grid reveal">
+          <figure class="media-figure">
+            <div class="media-frame">
+              <img src="assets/cut-4.jpg" alt="Текстурный квифф и классическая форма" loading="lazy">
+            </div>
+            <figcaption class="media-caption">Текстурный квифф · Старший мастер</figcaption>
+          </figure>
+
+          <figure class="media-figure">
+            <div class="media-frame">
+              <img src="assets/cut-2.jpg" alt="Классическая мужская стрижка и оформление бороды" loading="lazy">
+            </div>
+            <figcaption class="media-caption">Классическая стрижка и оформление бороды · Роман</figcaption>
+          </figure>
+
+          <figure class="media-figure">
+            <div class="media-frame">
+              <img src="assets/cut-5.jpg" alt="Кроп и чистый мид-фейд, работа мастера Ольги" loading="lazy">
+            </div>
+            <figcaption class="media-caption">Кроп и мид-фейд · Ольга</figcaption>
+          </figure>
+
+          <figure class="media-figure">
+            <div class="media-frame">
+              <img src="assets/cut-3.jpg" alt="Мужская стрижка и уход за бородой" loading="lazy">
+            </div>
+            <figcaption class="media-caption">Классика и моделирование бороды · Ольга</figcaption>
+          </figure>
+
+          <figure class="media-figure">
+            <div class="media-frame">
+              <img src="assets/cut-1.jpg" alt="Скин-фейд и текстурный кроп, работа мастера Анастасии" loading="lazy">
+            </div>
+            <figcaption class="media-caption">Скин-фейд и чёткий контур · Анастасия</figcaption>
+          </figure>
+
+          <figure class="media-figure">
+            <div class="media-frame">
+              <img src="assets/cut-6.jpg" alt="Фейд с пробором и аккуратной окантовкой" loading="lazy">
+            </div>
+            <figcaption class="media-caption">Фейд с пробором · Старший мастер</figcaption>
+          </figure>
+        </div>
+
+        <!-- Borderless Architectural Masters Strip -->
+        <div class="masters-block reveal" id="masters">
+          <div class="masters-header">
+            <p class="eyebrow">Команда</p>
+            <h2 class="section-title">Старшие мастера</h2>
+          </div>
+
+          <div class="masters-grid">
+            <article class="master-item">
+              <h3 class="master-name">Ольга</h3>
+              <p class="master-meta">Старший мастер · 450 отзывов на YCLIENTS</p>
+              <button type="button" class="text-action" data-open-booking data-master="Ольга">
+                Записаться к Ольге <span aria-hidden="true">→</span>
+              </button>
+            </article>
+
+            <article class="master-item">
+              <h3 class="master-name">Роман</h3>
+              <p class="master-meta">Старший мастер · 385 отзывов на YCLIENTS</p>
+              <button type="button" class="text-action" data-open-booking data-master="Роман">
+                Записаться к Роману <span aria-hidden="true">→</span>
+              </button>
+            </article>
+
+            <article class="master-item">
+              <h3 class="master-name">Анастасия</h3>
+              <p class="master-meta">Старший мастер · 294 отзыва на YCLIENTS</p>
+              <button type="button" class="text-action" data-open-booking data-master="Анастасия">
+                Записаться к Анастасии <span aria-hidden="true">→</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIECE 3: Real YCLIENTS Services & Prices -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-intro reveal">
+          <p class="eyebrow">Прайс-лист</p>
+          <h2 class="section-title">Услуги и стоимость</h2>
+          <p class="section-subtitle">Нажмите на нужную услугу, чтобы сразу выбрать мастера и перейти к записи.</p>
+          <div class="section-cta">
+            <button type="button" class="pill-btn pill-btn--primary" data-open-booking>Записаться</button>
+          </div>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Категории услуг">
+          <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">Все услуги</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="haircuts">Стрижки</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="beard">Борода</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="combo">Комплексы</button>
+          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="care">Уход</button>
+        </div>
+
+        <div class="price-list reveal" id="priceList">
+          <!-- Rendered / interactive rows -->
+          <div class="price-row" data-category="haircuts" data-service="Мужская стрижка" data-price="1 600 ₽" data-duration="1 ч" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Мужская стрижка</span>
+              <span class="price-duration">1 ч</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 600 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="combo" data-service="Мужская стрижка + стрижка бороды" data-price="2 400 ₽" data-duration="1 ч 30 мин · выгода 11%" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Мужская стрижка + стрижка бороды</span>
+              <span class="price-duration">1 ч 30 мин · выгода 11%</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">2 400 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="combo" data-service="Отец + сын (до 14 лет)" data-price="2 600 ₽" data-duration="2 ч · выгода 13%" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Отец + сын (до 14 лет)</span>
+              <span class="price-duration">2 ч · выгода 13%</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">2 600 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="haircuts" data-service="Удлинённая стрижка" data-price="1 800 ₽" data-duration="1 ч 10 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Удлинённая стрижка</span>
+              <span class="price-duration">1 ч 10 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 800 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="haircuts" data-service="Стрижка под машинку (несколько насадок / FADE)" data-price="1 400 ₽" data-duration="45 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Стрижка под машинку (несколько насадок / FADE)</span>
+              <span class="price-duration">45 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 400 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="haircuts" data-service="Стрижка сына / подростка / студента (от 6 лет)" data-price="1 400 ₽" data-duration="1 ч" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Стрижка сына / подростка / студента (от 6 лет)</span>
+              <span class="price-duration">1 ч</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 400 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="haircuts" data-service="«Осторожно, гололёд!» (под ноль)" data-price="1 300 ₽" data-duration="40 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">«Осторожно, гололёд!» (под ноль)</span>
+              <span class="price-duration">40 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 300 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="haircuts" data-service="Стрижка под машинку (одна насадка)" data-price="900 ₽" data-duration="30 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Стрижка под машинку (одна насадка)</span>
+              <span class="price-duration">30 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">900 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="beard" data-service="Стрижка бороды" data-price="1 100 ₽" data-duration="30 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Стрижка бороды</span>
+              <span class="price-duration">30 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 100 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="beard" data-service="Стрижка бороды с опасной бритвой" data-price="1 300 ₽" data-duration="45 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Стрижка бороды с опасной бритвой</span>
+              <span class="price-duration">45 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 300 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="beard" data-service="Камуфлирование бороды" data-price="1 100 ₽" data-duration="30 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Камуфлирование бороды</span>
+              <span class="price-duration">30 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 100 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="care" data-service="Камуфлирование головы" data-price="1 400 ₽" data-duration="45 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Камуфлирование головы</span>
+              <span class="price-duration">45 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 400 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="care" data-service="СПА-комплекс для лица" data-price="1 400 ₽" data-duration="45 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">СПА-комплекс для лица</span>
+              <span class="price-duration">45 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 400 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="care" data-service="Комплексное очищение лица" data-price="1 000 ₽" data-duration="45 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Комплексное очищение лица</span>
+              <span class="price-duration">45 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">1 000 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="care" data-service="Укладка волос" data-price="500 ₽" data-duration="15 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Укладка волос</span>
+              <span class="price-duration">15 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">500 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="care" data-service="Ваксинг" data-price="300 ₽" data-duration="15 мин" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Ваксинг</span>
+              <span class="price-duration">15 мин</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">300 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+
+          <div class="price-row" data-category="care" data-service="Окрашивание" data-price="2 000 – 6 000 ₽" data-duration="3 ч" role="button" tabindex="0">
+            <div class="price-info">
+              <span class="price-name">Окрашивание</span>
+              <span class="price-duration">3 ч</span>
+            </div>
+            <div class="price-right">
+              <span class="price-value">2 000 – 6 000 ₽</span>
+              <span class="price-action">Записаться <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIECE 3: Final Booking CTA Band -->
+    <section class="section section--cta-closer">
+      <div class="container">
+        <div class="section-intro reveal">
+          <p class="eyebrow">Онлайн-запись 24/7</p>
+          <h2 class="section-title">Запишитесь на удобное время</h2>
+          <p class="section-subtitle">Работаем каждый день с 10:00 до 20:00 по адресу: Смоленск, ул.&nbsp;Урицкого,&nbsp;4.</p>
+          <div class="section-cta">
+            <button type="button" class="pill-btn pill-btn--primary" data-open-booking>Записаться</button>
+          </div>
+        </div>
+
+        <figure class="media-figure closer-showcase reveal">
+          <div class="media-frame media-frame--closer">
+            <img src="assets/cut-9.jpg" alt="Работа мастера в Barbershop 67 на ул. Урицкого, 4" loading="lazy">
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIECE 3: Architectural 3-Column Footer -->
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#top" class="footer-mark-link" aria-label="Barbershop 67 — На главную">
+            <svg class="footer-brand-mark" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="34" height="34" rx="9" stroke="currentColor" stroke-width="2.2"/>
+              <text x="19" y="24.5" text-anchor="middle" fill="currentColor" font-family="Inter, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.04em">67</text>
+            </svg>
+          </a>
+
+          <button type="button" class="footer-booking-link" data-open-booking>Записаться онлайн</button>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Услуги</h3>
+          <ul class="footer-list">
+            <li><a href="#pricing" class="footer-link" data-jump-filter="haircuts">Мужская стрижка</a></li>
+            <li><a href="#pricing" class="footer-link" data-jump-filter="combo">Стрижка + борода</a></li>
+            <li><a href="#pricing" class="footer-link" data-jump-filter="combo">Отец + сын</a></li>
+            <li><a href="#pricing" class="footer-link" data-jump-filter="beard">Оформление бороды</a></li>
+            <li><a href="#pricing" class="footer-link" data-jump-filter="care">СПА и уход за лицом</a></li>
+            <li><a href="#pricing" class="footer-link" data-jump-filter="all">Весь прайс-лист</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Барбершоп</h3>
+          <ul class="footer-list">
+            <li><a href="#benefits" class="footer-link">Преимущества</a></li>
+            <li><a href="#works" class="footer-link">Работы мастеров</a></li>
+            <li><a href="#masters" class="footer-link">Мастер Ольга</a></li>
+            <li><a href="#masters" class="footer-link">Мастер Роман</a></li>
+            <li><a href="#masters" class="footer-link">Мастер Анастасия</a></li>
+            <li><a href="https://n142487.yclients.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Отзывы на YCLIENTS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Контакты</h3>
+          <ul class="footer-list">
+            <li class="footer-item">Смоленск, ул. Урицкого, 4</li>
+            <li class="footer-item">Ежедневно 10:00–20:00</li>
+            <li><a href="tel:+79043669111" class="footer-link">+7 (904) 366-91-11</a></li>
+            <li><a href="tel:567418" class="footer-link">Городской: 567-418</a></li>
+            <li><button type="button" class="footer-link" data-open-booking>Онлайн-запись 24/7</button></li>
+            <li><a href="https://yandex.ru/maps/?text=Смоленск,+ул.+Урицкого,+4" target="_blank" rel="noopener noreferrer" class="footer-link">Открыть на карте</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-legal">© Barbershop 67, 2026</p>
+        <div class="footer-socials">
+          <a href="https://vk.ru/barbershop_67" target="_blank" rel="noopener noreferrer" class="footer-legal-link">ВКонтакте</a>
+          <a href="https://t.me/garage67_barbershop" target="_blank" rel="noopener noreferrer" class="footer-legal-link">Telegram</a>
+          <a href="https://n142487.yclients.com/" target="_blank" rel="noopener noreferrer" class="footer-legal-link">YCLIENTS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Barbershop 67 · ул. Урицкого, 4</p>
+          <h2 class="modal-title" id="bookingModalTitle">Онлайн-запись</h2>
+        </div>
+        <button type="button" class="modal-close" id="bookingModalClose" aria-label="Закрыть окно">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="bookingServiceSelect" class="field-label">Услуга</label>
+          <select id="bookingServiceSelect" class="field-select">
+            <option value="Мужская стрижка" data-price="1 600 ₽" data-duration="1 ч">Мужская стрижка — 1 600 ₽ (1 ч)</option>
+            <option value="Мужская стрижка + стрижка бороды" data-price="2 400 ₽" data-duration="1 ч 30 мин">Мужская стрижка + стрижка бороды — 2 400 ₽ (1 ч 30 мин)</option>
+            <option value="Отец + сын (до 14 лет)" data-price="2 600 ₽" data-duration="2 ч">Отец + сын (до 14 лет) — 2 600 ₽ (2 ч)</option>
+            <option value="Удлинённая стрижка" data-price="1 800 ₽" data-duration="1 ч 10 мин">Удлинённая стрижка — 1 800 ₽ (1 ч 10 мин)</option>
+            <option value="Стрижка под машинку (несколько насадок / FADE)" data-price="1 400 ₽" data-duration="45 мин">Стрижка под машинку (несколько насадок / FADE) — 1 400 ₽ (45 мин)</option>
+            <option value="Стрижка сына / подростка / студента (от 6 лет)" data-price="1 400 ₽" data-duration="1 ч">Стрижка сына / подростка / студента (от 6 лет) — 1 400 ₽ (1 ч)</option>
+            <option value="«Осторожно, гололёд!» (под ноль)" data-price="1 300 ₽" data-duration="40 мин">«Осторожно, гололёд!» (под ноль) — 1 300 ₽ (40 мин)</option>
+            <option value="Стрижка под машинку (одна насадка)" data-price="900 ₽" data-duration="30 мин">Стрижка под машинку (одна насадка) — 900 ₽ (30 мин)</option>
+            <option value="Стрижка бороды" data-price="1 100 ₽" data-duration="30 мин">Стрижка бороды — 1 100 ₽ (30 мин)</option>
+            <option value="Стрижка бороды с опасной бритвой" data-price="1 300 ₽" data-duration="45 мин">Стрижка бороды с опасной бритвой — 1 300 ₽ (45 мин)</option>
+            <option value="Камуфлирование бороды" data-price="1 100 ₽" data-duration="30 мин">Камуфлирование бороды — 1 100 ₽ (30 мин)</option>
+            <option value="Камуфлирование головы" data-price="1 400 ₽" data-duration="45 мин">Камуфлирование головы — 1 400 ₽ (45 мин)</option>
+            <option value="СПА-комплекс для лица" data-price="1 400 ₽" data-duration="45 мин">СПА-комплекс для лица — 1 400 ₽ (45 мин)</option>
+            <option value="Комплексное очищение лица" data-price="1 000 ₽" data-duration="45 мин">Комплексное очищение лица — 1 000 ₽ (45 мин)</option>
+            <option value="Укладка волос" data-price="500 ₽" data-duration="15 мин">Укладка волос — 500 ₽ (15 мин)</option>
+            <option value="Ваксинг" data-price="300 ₽" data-duration="15 мин">Ваксинг — 300 ₽ (15 мин)</option>
+            <option value="Окрашивание" data-price="2 000 – 6 000 ₽" data-duration="3 ч">Окрашивание — 2 000 – 6 000 ₽ (3 ч)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Мастер</span>
+          <div class="master-pills" id="bookingMasterPills" role="radiogroup" aria-label="Выбор мастера">
+            <button type="button" class="master-pill is-active" role="radio" aria-checked="true" data-master-option="Любой мастер">Любой</button>
+            <button type="button" class="master-pill" role="radio" aria-checked="false" data-master-option="Ольга">Ольга</button>
+            <button type="button" class="master-pill" role="radio" aria-checked="false" data-master-option="Роман">Роман</button>
+            <button type="button" class="master-pill" role="radio" aria-checked="false" data-master-option="Анастасия">Анастасия</button>
+          </div>
+        </div>
+
+        <div class="booking-summary" id="bookingSummary">
+          <div class="booking-summary-row">
+            <span class="meta">Выбрано</span>
+            <span class="booking-summary-value" id="summaryService">Мужская стрижка</span>
+          </div>
+          <div class="booking-summary-row">
+            <span class="meta">Мастер и время</span>
+            <span class="booking-summary-value" id="summaryMeta">Любой мастер · 1 ч · 1 600 ₽</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="https://n142487.yclients.com/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--primary pill-btn--full" id="bookingYclientsLink">
+            Перейти к выбору времени в YCLIENTS
+          </a>
+          <a href="tel:+79043669111" class="pill-btn pill-btn--secondary pill-btn--full">
+            Позвонить +7 (904) 366-91-11
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
